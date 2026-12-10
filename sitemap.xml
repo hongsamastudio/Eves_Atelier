@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://evesatelier.com/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://evesatelier.com/og-image.jpg</image:loc>
+      <image:title>Eve's Atelier — freshwater pearl jewellery handcrafted in Kigali</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://evesatelier.com/products/pearl-studs.jpg</image:loc>
+      <image:title>Classic Pearl Studs — freshwater pearls, sterling silver posts</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://evesatelier.com/products/rose-clasp-set.jpg</image:loc>
+      <image:title>Rose Clasp Bridal Set — two strands of blush pearls on a pavé rose clasp</image:title>
+    </image:image>
+  </url>
+</urlset>

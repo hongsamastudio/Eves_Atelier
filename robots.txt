@@ -1,0 +1,11 @@
+# robots.txt — https://evesatelier.com/
+# Eve's Atelier (Kigali, Rwanda)
+
+User-agent: *
+Allow: /
+
+# Crawlers that fetch the page to build previews or answers
+User-agent: Googlebot
+Allow: /
+
+Sitemap: https://evesatelier.com/sitemap.xml
