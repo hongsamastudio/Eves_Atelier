@@ -457,7 +457,8 @@
         "en"
       ],
       "sameAs": [
-        "https://wa.me/250786018176"
+        "https://wa.me/250786018176",
+        "https://www.tiktok.com/@rwanda_jewelry"
       ],
       "knowsAbout": [
         "Freshwater pearls",
@@ -859,6 +860,7 @@
       <div>
         <dl>
           <div class="dl-row"><dt>WhatsApp</dt><dd><a href="https://wa.me/250786018176" target="_blank" rel="noopener">+250 786 018 176</a></dd></div>
+          <div class="dl-row"><dt>TikTok</dt><dd><a href="https://www.tiktok.com/@rwanda_jewelry" target="_blank" rel="noopener">@rwanda_jewelry</a></dd></div>
           <div class="dl-row"><dt>Email</dt><dd><a href="mailto:kigalipearls@gmail.com">kigalipearls@gmail.com</a></dd></div>
           <div class="dl-row"><dt>Showroom</dt><dd>Kigali Alliance Business Center (KABC)<br>Near Burger Planet, KN 5 Road<br>Kigali, Rwanda<br><span style="color:var(--label);font-size:12px">Visits by appointment</span><br><a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=Kigali+Alliance+Business+Center+KN+5+Rd+Kigali" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-10.2A6.5 6.5 0 0 1 12 4.3a6.5 6.5 0 0 1 6.5 6.5C18.5 15.4 12 21 12 21z"/><circle cx="12" cy="10.6" r="2.4"/></svg>View on Google Maps →</a></dd></div>
           <div class="dl-row"><dt>Atelier</dt><dd>Kigali, Rwanda — pieces made to order</dd></div>
@@ -879,6 +881,7 @@
       <a href="#faq">FAQ</a>
       <a href="#contact">Contact</a>
       <a href="https://wa.me/250786018176" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="https://www.tiktok.com/@rwanda_jewelry" target="_blank" rel="noopener">TikTok</a>
     </div>
     <p class="fine">100% genuine freshwater pearls, imported into Rwanda · 100% handcrafted in Kigali<br>© 2026 Eve's Atelier. All rights reserved.</p>
   </div>
@@ -914,6 +917,7 @@
     <p class="dr-note">Eve's Atelier<br>Kigali Alliance Business Center (KABC)<br>Near Burger Planet, KN 5 Road<br>Kigali, Rwanda<br>Visits by appointment<br>
       <a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=Kigali+Alliance+Business+Center+KN+5+Rd+Kigali" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-10.2A6.5 6.5 0 0 1 12 4.3a6.5 6.5 0 0 1 6.5 6.5C18.5 15.4 12 21 12 21z"/><circle cx="12" cy="10.6" r="2.4"/></svg>View on Google Maps →</a><br><br>
       <a href="https://wa.me/250786018176" target="_blank" rel="noopener">WhatsApp +250 786 018 176</a><br>
+      <a href="https://www.tiktok.com/@rwanda_jewelry" target="_blank" rel="noopener">TikTok @rwanda_jewelry</a><br>
       <a href="mailto:kigalipearls@gmail.com">kigalipearls@gmail.com</a>
     </p>
   </div>
@@ -1358,6 +1362,8 @@
         track('email_click', { location: linkLocation(anchor) });
       } else if(href.indexOf('google.com/maps') > -1){
         track('maps_click', { location: linkLocation(anchor) });
+      } else if(href.indexOf('tiktok.com/') > -1){
+        track('social_click', { platform: 'tiktok', location: linkLocation(anchor) });
       }
     }
     var add = t.closest('[data-add]');
