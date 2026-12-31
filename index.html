@@ -34,6 +34,14 @@
 <link rel="preload" as="image" href="images/hero-freshwater-pearls.webp" fetchpriority="high">
 <link rel="preload" as="font" href="fonts/atelier-serif.woff2" type="font/woff2" crossorigin>
 <link rel="preload" as="font" href="fonts/atelier-sans.woff2" type="font/woff2" crossorigin>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XELLHNGN9V"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XELLHNGN9V');
+</script>
 <style>
   @font-face{font-family:'Atelier Serif';src:url('fonts/atelier-serif.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
   @font-face{font-family:'Atelier Sans';src:url('fonts/atelier-sans.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
@@ -1233,6 +1241,10 @@
     lock(true); openLayer='sheet';
   }
 
+  function track(name, params){
+    if(typeof window.gtag === 'function') window.gtag('event', name, params || {});
+  }
+
   function styleSheet(key){
     var s = STYLES[key];
     var members = PRODUCTS.filter(function(p){ return p.style.indexOf(key)>-1; });
@@ -1240,6 +1252,7 @@
       '<h2>'+STYLES[key].title+'</h2><p class="sub">'+s.note+'</p>'+
       '<div class="lookgrid">'+members.map(cardHTML).join('')+'</div>';
     openSheet('View Style', html);
+    track('view_style_edit', { style_edit: key, style_title: s.title });
   }
 
   function productSheet(id){
@@ -1255,11 +1268,14 @@
         '<p>'+p.desc+'</p>'+
         '<p style="font-size:12px;color:var(--label)">'+p.mat+'<br>100% genuine freshwater pearls · 100% handcrafted in Kigali</p>'+
         '<div class="btns">'+
-          '<a class="btn solid" href="'+wa+'" target="_blank" rel="noopener">Enquire on WhatsApp</a>'+
+          '<a class="btn solid" href="'+wa+'" target="_blank" rel="noopener" data-wa-loc="product_modal" data-wa-item="'+p.name+'">Enquire on WhatsApp</a>'+
           '<button class="btn" data-add="'+p.id+'">Add to selection</button>'+
         '</div>'+
       '</div></div>';
     openSheet('Piece', html);
+    var ev = { currency:'USD', items:[{ item_id:p.id, item_name:p.name, item_category:p.col }] };
+    if(p.num !== null){ ev.value = p.num; ev.items[0].price = p.num; }
+    track('view_item', ev);
   }
 
   /* ---- bag ---- */
@@ -1286,12 +1302,19 @@
   }
   function addToBag(id){
     state.bag.add(id); renderBag();
+    var p = PRODUCTS.filter(function(x){ return x.id===id; })[0];
+    if(p){
+      var ev = { currency:'USD', items:[{ item_id:p.id, item_name:p.name, item_category:p.col }] };
+      if(p.num !== null){ ev.value = p.num; ev.items[0].price = p.num; }
+      track('add_to_cart', ev);
+    }
     var c = $('#bagCount');
     c.style.transform='scale(1.35)';
     setTimeout(function(){ c.style.transform=''; }, 220);
   }
 
   /* ---- search ---- */
+  var searchTimer = null;
   function renderSearch(q){
     q = (q||'').trim().toLowerCase();
     var list = PRODUCTS.filter(function(p){
@@ -1308,9 +1331,35 @@
     $('#searchRes').innerHTML = html;
   }
 
+  function linkLocation(a){
+    if(a.getAttribute('data-wa-loc')) return a.getAttribute('data-wa-loc');
+    if(a.id === 'bagEnquire') return 'bag_drawer';
+    if(a.classList.contains('fab')) return 'floating_fab';
+    if(a.classList.contains('cbtn')) return 'contact_cta';
+    if(a.closest('#menuDrawer')) return 'menu_drawer';
+    if(a.closest('#contact')) return 'contact_info';
+    if(a.closest('footer')) return 'footer';
+    if(a.closest('header')) return 'header';
+    return 'page';
+  }
+
   /* ---- events ---- */
   document.addEventListener('click', function(e){
     var t = e.target.closest ? e.target : e.target.parentNode;
+    var anchor = t.closest('a[href]');
+    if(anchor){
+      var href = anchor.getAttribute('href') || '';
+      if(href.indexOf('wa.me/') > -1){
+        var waParams = { location: linkLocation(anchor), bag_count: state.bag.size };
+        var waItem = anchor.getAttribute('data-wa-item');
+        if(waItem) waParams.item_name = waItem;
+        track('whatsapp_click', waParams);
+      } else if(href.indexOf('mailto:') === 0){
+        track('email_click', { location: linkLocation(anchor) });
+      } else if(href.indexOf('google.com/maps') > -1){
+        track('maps_click', { location: linkLocation(anchor) });
+      }
+    }
     var add = t.closest('[data-add]');
     if(add){ e.preventDefault(); e.stopPropagation(); addToBag(add.getAttribute('data-add')); return; }
     var rm = t.closest('[data-rm]');
@@ -1324,9 +1373,9 @@
     var rf = t.closest('[data-reset-filters]');
     if(rf){ e.preventDefault(); resetFilters(); return; }
     var ed = t.closest('[data-edit]');
-    if(ed){ e.preventDefault(); state.edit = ed.getAttribute('data-edit'); render(); return; }
+    if(ed){ e.preventDefault(); state.edit = ed.getAttribute('data-edit'); render(); track('filter_change', { filter_type:'edit', filter_value:state.edit }); return; }
     var pr = t.closest('[data-pricing]');
-    if(pr){ e.preventDefault(); state.pricing = pr.getAttribute('data-pricing'); render(); return; }
+    if(pr){ e.preventDefault(); state.pricing = pr.getAttribute('data-pricing'); render(); track('filter_change', { filter_type:'pricing', filter_value:state.pricing }); return; }
     var cl2 = t.closest('[data-cat-link]');
     if(cl2){
       e.preventDefault();
@@ -1334,6 +1383,7 @@
       closeAll();
       state.filter = cat; state.edit = 'all'; state.pricing = 'all';
       render();
+      track('filter_change', { filter_type:'category', filter_value:cat });
       setTimeout(function(){
         var y = $('#bar').getBoundingClientRect().top + window.pageYOffset - 74;
         window.scrollTo({top:y, behavior:'smooth'});
@@ -1347,12 +1397,21 @@
   $('#menuBtn').addEventListener('click', openMenu);
   $('#bagBtn').addEventListener('click', openBag);
   $('#searchBtn').addEventListener('click', openSearch);
-  $('#searchInput').addEventListener('input', function(e){ renderSearch(e.target.value); });
+  $('#searchInput').addEventListener('input', function(e){
+    var val = e.target.value;
+    renderSearch(val);
+    clearTimeout(searchTimer);
+    var trimmed = (val||'').trim();
+    if(trimmed.length >= 2){
+      searchTimer = setTimeout(function(){ track('search', { search_term: trimmed }); }, 600);
+    }
+  });
 
   $$('.chip').forEach(function(chip){
     chip.addEventListener('click', function(){
       state.filter = chip.getAttribute('data-filter');
       render();
+      track('filter_change', { filter_type:'category', filter_value:state.filter });
       var y = $('#bar').getBoundingClientRect().top + window.pageYOffset - 74;
       window.scrollTo({top:y, behavior:'smooth'});
     });
@@ -1376,8 +1435,18 @@
       }
       state.filter = v; state.edit = 'all'; state.pricing = 'all';
       render();
+      track('filter_change', { filter_type:'curation', filter_value:v });
       var y = $('#bar').getBoundingClientRect().top + window.pageYOffset - 74;
       window.scrollTo({top:y, behavior:'smooth'});
+    });
+  });
+
+  $$('.faq-item').forEach(function(item){
+    item.addEventListener('toggle', function(){
+      if(item.open){
+        var sum = item.querySelector('summary');
+        track('faq_open', { question: sum ? sum.textContent.trim() : '' });
+      }
     });
   });
 
@@ -1387,10 +1456,10 @@
     'Bespoke and bridal orders are made to order — allow up to six weeks before a wedding date.',
     'Every piece is knotted by hand between pearls, so a break never loses a stone.'
   ];
-  var mi = 0, track = $('#annTrack');
+  var mi = 0, trackEl = $('#annTrack');
   function showAnn(i){
-    track.style.opacity = 0;
-    setTimeout(function(){ track.innerHTML = '<p>'+messages[i]+'</p>'; track.style.opacity = 1; }, 180);
+    trackEl.style.opacity = 0;
+    setTimeout(function(){ trackEl.innerHTML = '<p>'+messages[i]+'</p>'; trackEl.style.opacity = 1; }, 180);
   }
   $('#annPrev').addEventListener('click', function(){ mi=(mi+messages.length-1)%messages.length; showAnn(mi); });
   $('#annNext').addEventListener('click', function(){ mi=(mi+1)%messages.length; showAnn(mi); });
