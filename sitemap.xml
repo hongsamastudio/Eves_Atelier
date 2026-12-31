@@ -3,12 +3,16 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://evesatelier.com/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
       <image:loc>https://evesatelier.com/og-image.jpg</image:loc>
       <image:title>Eve's Atelier — freshwater pearl jewellery handcrafted in Kigali</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://evesatelier.com/images/hero-freshwater-pearls.webp</image:loc>
+      <image:title>Eve's Atelier Kigali — blush freshwater pearl necklace and matching studs</image:title>
     </image:image>
     <image:image>
       <image:loc>https://evesatelier.com/products/pearl-studs.jpg</image:loc>
@@ -17,6 +21,86 @@
     <image:image>
       <image:loc>https://evesatelier.com/products/rose-clasp-set.jpg</image:loc>
       <image:title>Rose Clasp Bridal Set — two strands of blush pearls on a pavé rose clasp</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://evesatelier.com/images/pearl-studs.webp</image:loc>
+      <image:title>Classic Pearl Studs — 11–13 mm freshwater pearls on sterling silver posts, Kigali</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://evesatelier.com/images/rose-clasp-set.webp</image:loc>
+      <image:title>Rose Clasp Bridal &amp; Gusaba Set — two strands of blush freshwater pearls with studs</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://evesatelier.com/images/silver-trio.webp</image:loc>
+      <image:title>Silver Strand Trio — baroque freshwater pearls on silver snake chain</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://evesatelier.com/images/blush-pendant-duo.webp</image:loc>
+      <image:title>Blush Pendant Duo — freshwater pearl pendant and matching hook earrings</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://evesatelier.com/images/peach-lavender-strand.webp</image:loc>
+      <image:title>Peach &amp; Lavender Two-Strand — bridal and Gusaba freshwater pearl necklace set</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://evesatelier.com/images/five-pearl-strand.webp</image:loc>
+      <image:title>Five Pearl Silver Necklace — five white freshwater pearls on silver snake chain</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://evesatelier.com/images/peach-flower-set.webp</image:loc>
+      <image:title>Peach Flower Cluster Set — freshwater pearl necklace, bracelet and flower studs</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://evesatelier.com/images/heart-of-the-atelier.webp</image:loc>
+      <image:title>Heart of the Atelier — three strands of peach bridal freshwater pearls with studs</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://evesatelier.com/images/woven-bracelet.webp</image:loc>
+      <image:title>Woven Three-Strand Bracelet — bespoke hand-woven freshwater pearl bracelet in Kigali</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://evesatelier.com/images/slate-gold-set.webp</image:loc>
+      <image:title>Slate &amp; Champagne Set — grey and champagne freshwater pearl necklace and studs</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://evesatelier.com/images/amethyst-trio.webp</image:loc>
+      <image:title>Amethyst &amp; Pearl Trio — rough amethyst and white freshwater pearl jewellery set</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://evesatelier.com/images/blush-parure.webp</image:loc>
+      <image:title>Blush Pearl Parure — matched freshwater pearl necklace, bracelet and studs</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://evesatelier.com/images/white-baroque-set.webp</image:loc>
+      <image:title>White Baroque Drop Set — baroque freshwater pearl bridal necklace, bracelet and drops</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://evesatelier.com/images/verdant-set.webp</image:loc>
+      <image:title>Verdant Stone &amp; Pearl Set — green stone and white freshwater pearl necklace and drops</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://evesatelier.com/images/harvest-necklace.webp</image:loc>
+      <image:title>Harvest Multicolour Necklace — white, peach and champagne freshwater pearls</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://evesatelier.com/images/cream-parure.webp</image:loc>
+      <image:title>Cream Baroque Parure — cream baroque freshwater pearl necklace, bracelet and studs</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://evesatelier.com/images/heart-centre-necklace.webp</image:loc>
+      <image:title>Heart Centre Peach Necklace — baroque peach bridal pearls with mother-of-pearl heart</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://evesatelier.com/images/rose-keshi-set.webp</image:loc>
+      <image:title>Rose Keshi Pendant Set — keshi freshwater pearl pendant and drop earrings</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://evesatelier.com/images/rose-bead-set.webp</image:loc>
+      <image:title>Rosé Pearl Necklace &amp; Drops — freshwater pearls with rose beads and drop earrings</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://evesatelier.com/images/colour-edit-banner.webp</image:loc>
+      <image:title>The Colour Edit — natural peach, pink, lavender and grey freshwater pearls in Kigali</image:title>
     </image:image>
   </url>
 </urlset>
