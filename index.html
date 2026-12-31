@@ -39,8 +39,9 @@
   @font-face{font-family:'Atelier Sans';src:url('fonts/atelier-sans.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
   :root{
     --ink:#111111;
-    --muted:#6f6f6b;
-    --soft:#8f8f8a;
+    --muted:#5e5e59;
+    --label:#666660;
+    --soft:#666660;
     --line:#e9e7e3;
     --card:#f6f6f5;
     --mint:#cfe4de;
@@ -86,7 +87,7 @@
 
   /* intro */
   .intro{text-align:center;padding-block:clamp(30px,4.6vw,62px) clamp(24px,3vw,40px)}
-  .eyebrow{font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:#94948f}
+  .eyebrow{font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--label)}
   h1{font-family:var(--serif);font-weight:400;font-size:clamp(32px,5vw,54px);line-height:1.08;margin:16px 0 12px;letter-spacing:.005em}
   .count{font-size:12.5px;color:var(--muted);letter-spacing:.02em}
   .lead{max-width:660px;margin:20px auto 0;color:#4d4d49;font-size:14.5px;line-height:1.78}
@@ -102,14 +103,14 @@
   .cur-card:hover img{transform:scale(1.035)}
   .cur-card .t{display:block;margin-top:15px;font-size:14px}
   .cur-card .s{display:block;margin-top:5px;font-size:11.5px;color:var(--muted)}
-  .cur-card .c{display:block;margin-top:7px;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:#a3a39e}
+  .cur-card .c{display:block;margin-top:7px;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--label)}
 
   /* filter bar */
   .bar{position:sticky;top:var(--hdr);z-index:60;background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
   .bar-in{display:flex;align-items:center;justify-content:space-between;gap:12px}
   .chips{display:flex;gap:0;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
   .chips::-webkit-scrollbar{display:none}
-  .chip{border:0;background:none;padding:17px 15px;font:inherit;font-size:12.5px;letter-spacing:.05em;color:#83837e;cursor:pointer;white-space:nowrap;position:relative}
+  .chip{border:0;background:none;padding:17px 15px;font:inherit;font-size:12.5px;letter-spacing:.05em;color:var(--label);cursor:pointer;white-space:nowrap;position:relative}
   .chip:hover{color:#111}
   .chip[aria-selected="true"]{color:#111}
   .chip[aria-selected="true"]::after{content:"";position:absolute;left:15px;right:15px;bottom:11px;height:1px;background:#111}
@@ -119,7 +120,19 @@
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23111' stroke-width='1.2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right center}
   .filterbtn{display:inline-flex;align-items:center;gap:7px;border:0;background:none;font:inherit;font-size:12.5px;cursor:pointer;padding:16px 0;color:#111}
   .filterbtn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.3}
-  .filterbtn .dot{width:5px;height:5px;border-radius:50%;background:var(--mint-deep);margin-top:-9px}
+  .filterbtn .dot{width:6px;height:6px;border-radius:50%;background:var(--mint-ink);margin-top:-8px;display:none}
+  .filterbtn .dot.on{display:inline-block}
+  .fpanel{display:none;border-top:1px solid var(--line);background:#fafaf8}
+  .fpanel.open{display:block}
+  .fpanel-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 28px;padding:16px 0}
+  .fgroup{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+  .fgroup-lab{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--label);margin-right:4px}
+  .fpill{border:1px solid #d8d6d0;background:#fff;color:var(--muted);padding:7px 13px;font:inherit;font-size:11.5px;letter-spacing:.03em;cursor:pointer;transition:border-color .15s,background .15s,color .15s}
+  .fpill:hover{border-color:#111;color:#111}
+  .fpill[aria-pressed="true"]{background:#111;border-color:#111;color:#fff}
+  .freset{border:0;background:none;font:inherit;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);border-bottom:1px solid #111;padding:3px 0;cursor:pointer}
+  .freset:hover{opacity:.65}
+  .freset[hidden]{display:none}
 
   /* product grid */
   .grid{display:grid;grid-template-columns:repeat(4,1fr);column-gap:clamp(6px,.9vw,12px);row-gap:clamp(14px,2vw,26px);padding:clamp(8px,1.6vw,20px) 0 0}
@@ -132,12 +145,13 @@
   .addbtn svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round}
   .addbtn:hover{opacity:.6}
   .pc-body{text-align:center;padding:16px 8px 8px}
-  .pc-col{font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:#a0a09b}
+  .pc-col{font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--label)}
   .pc-name{font-size:13.5px;margin-top:8px;line-height:1.45}
-  .pc-mat{font-size:12px;color:#6e6e6a;margin-top:7px;line-height:1.5}
-  .pc-tag{font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:#a5a5a0;margin-top:7px}
+  .pc-mat{font-size:12px;color:var(--muted);margin-top:7px;line-height:1.5}
+  .pc-tag{font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--label);margin-top:7px}
   .pc-price{font-size:13.5px;margin-top:11px}
   .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:54px 0 70px;font-size:13.5px}
+  .empty .freset{margin-top:14px;display:inline-block}
 
   /* banner */
   .banner{position:relative;grid-column:1/-1;margin:clamp(16px,2.6vw,34px) 0 clamp(6px,1.4vw,16px);overflow:hidden;background:var(--card)}
@@ -161,7 +175,7 @@
   .split .pic img{width:100%;height:100%;object-fit:cover}
   .split .txt{max-width:520px}
   .split .txt p{color:#50504c;line-height:1.8}
-  .kicker{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:#9b9b95;margin-bottom:14px}
+  .kicker{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--label);margin-bottom:14px}
   .linkline{display:inline-block;margin-top:8px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid #111;padding-bottom:4px}
 
   .craft{list-style:none;margin:22px 0 0;padding:0}
@@ -195,7 +209,7 @@
   dl{margin:0}
   .dl-row{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font-size:13px}
   .dl-row:first-child{border-top:1px solid var(--line)}
-  .dl-row dt{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#9b9b95;padding-top:2px}
+  .dl-row dt{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--label);padding-top:2px}
   .dl-row dd{margin:0;line-height:1.6}
   .dl-row a{text-decoration:none;border-bottom:1px solid #cfcfc9;padding-bottom:1px}
   .maplink{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#111;text-decoration:none;border-bottom:1px solid #cfcfc9;padding:5px 0 3px;white-space:nowrap}
@@ -206,18 +220,19 @@
   .cbtn:hover{background:#2b2b2b}
 
   /* footer */
-  footer{border-top:1px solid var(--line);padding:clamp(34px,5vw,58px) 0 28px;text-align:center}
+  footer{border-top:1px solid var(--line);padding:clamp(34px,5vw,58px) 0 88px;text-align:center}
   .flogo{font-family:var(--serif);font-size:15px;letter-spacing:.28em}
   .flinks{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 26px;margin:20px 0;font-size:11px;letter-spacing:.1em;color:#5d5d58}
   .flinks a{text-decoration:none}
   .flinks a:hover{color:#111}
-  .fine{font-size:10.5px;color:#a0a09a;line-height:1.8;margin:0}
+  .fine{font-size:10.5px;color:var(--label);line-height:1.8;margin:0}
   .fine em{font-style:normal;letter-spacing:.02em}
 
   /* floating */
-  .fab{position:fixed;right:16px;bottom:18px;z-index:150;width:54px;height:54px;border-radius:16px;background:var(--mint);display:grid;place-items:center;box-shadow:0 8px 22px rgba(20,40,36,.16);text-decoration:none;color:#12302a}
+  .fab{position:fixed;right:16px;bottom:18px;z-index:150;width:54px;height:54px;border-radius:16px;background:var(--mint);display:grid;place-items:center;box-shadow:0 8px 22px rgba(20,40,36,.16);text-decoration:none;color:#12302a;transition:opacity .2s,transform .2s,background .2s}
   .fab svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.4}
   .fab:hover{background:#bfdbd3}
+  body.lock .fab{opacity:0;pointer-events:none;transform:translateY(8px)}
 
   /* overlays */
   .scrim{position:fixed;inset:0;background:rgba(17,17,17,.34);z-index:280;opacity:0;pointer-events:none;transition:opacity .3s}
@@ -269,12 +284,12 @@
   .bagitem .th img,.bagitem .th svg{width:100%;height:100%;object-fit:cover}
   .bagitem .nm{font-size:12.5px;line-height:1.4}
   .bagitem .pr{font-size:11.5px;color:var(--muted);margin-top:3px}
-  .bagitem .rm{border:0;background:none;cursor:pointer;color:#8c8c86;padding:6px;line-height:0}
+  .bagitem .rm{border:0;background:none;cursor:pointer;color:var(--label);padding:6px;line-height:0}
   .bagitem .rm svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.4}
   .bagempty{color:var(--muted);font-size:13px;padding:40px 0;text-align:center}
   .dr-foot{border-top:1px solid var(--line);padding:18px 22px 22px}
   .dr-foot .btn{width:100%;justify-content:center}
-  .dr-foot .small{font-size:11px;color:#9a9a94;margin-top:10px;text-align:center;line-height:1.6}
+  .dr-foot .small{font-size:11px;color:var(--label);margin-top:10px;text-align:center;line-height:1.6}
 
   /* search */
   .searchpanel{position:fixed;left:0;right:0;top:0;background:#fff;z-index:320;transform:translateY(-102%);transition:transform .34s cubic-bezier(.3,.85,.3,1);max-height:88vh;display:flex;flex-direction:column}
@@ -290,7 +305,7 @@
   .sres .nm{font-size:13px}
   .sres .mt{font-size:11.5px;color:var(--muted);margin-top:3px}
   .sres .pr{font-size:12px;color:#333}
-  .sp-hint{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#a3a39d;padding:18px 0 6px}
+  .sp-hint{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--label);padding:18px 0 6px}
 
   @media(max-width:900px){
     .grid{grid-template-columns:repeat(2,1fr)}
@@ -321,7 +336,8 @@
     .chip[aria-selected="true"]::after{left:11px;right:11px;bottom:9px}
     .tools{gap:8px}
     .filterbtn{padding:15px 2px}
-    .filterbtn span.f{display:none}
+    .fpanel-in{padding:14px 0;gap:12px}
+    .fpill{padding:6px 11px;font-size:11px}
     .sort select{font-size:12px;padding-right:16px}
     .banner img{height:clamp(380px,110vw,520px)}
     .banner .cap{padding:16px}
@@ -351,12 +367,12 @@
   .curation .cur-card:nth-child(3) .thumb{aspect-ratio:1/1}
 
   /* editorial bands */
-  .banner .stylebtn,.band .stylebtn{left:auto;right:clamp(14px,2.4vw,38px);top:auto;bottom:clamp(14px,2.4vw,32px);transform:none;background:#111;color:#fff}
+  .banner .stylebtn,.band .stylebtn{left:auto;right:clamp(88px,7vw,108px);top:auto;bottom:clamp(18px,2.4vw,32px);transform:none;background:#111;color:#fff}
   .banner .stylebtn:hover,.band .stylebtn:hover{background:#fff;color:#111}
   .band{background:#f4f5f2}
   .band img{height:clamp(320px,40vw,520px);object-fit:contain;object-position:center}
   .band .cap{position:absolute;left:clamp(16px,3.6vw,56px);bottom:clamp(18px,3vw,34px);max-width:min(44%,400px);color:#3d3d39}
-  .band .cap .k{font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:#8d8d88}
+  .band .cap .k{font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--label)}
   .band .cap .n{font-family:var(--serif);font-size:clamp(15px,1.5vw,20px);margin-top:6px;line-height:1.35}
 
   @media(max-width:900px){
@@ -369,7 +385,7 @@
     .band .cap{display:none}
     .hero-cta{gap:8px}
     .hero-cta .btn{min-width:240px;justify-content:center;padding:14px 18px}
-    .banner .stylebtn,.band .stylebtn{right:12px;bottom:12px;padding:13px 22px;font-size:9.5px}
+    .banner .stylebtn,.band .stylebtn{left:14px;right:auto;bottom:14px;padding:13px 22px;font-size:9.5px}
   }
 </style>
 <script type="application/ld+json">
@@ -638,7 +654,7 @@
       <div class="eyebrow">Imported · Handcrafted in Kigali</div>
       <h1>Freshwater Pearls</h1>
       <div class="count" id="countLine">Selected by hand · finished one piece at a time</div>
-      <p class="lead">One material only: genuine freshwater pearls, imported whole into Rwanda and finished by hand in our Kigali atelier. Nineteen new pieces, photographed as they left the bench — nothing mass-produced, and no two strands alike.</p>
+      <p class="lead">One material only: genuine freshwater pearls, imported whole into Rwanda and finished by hand in our Kigali atelier. Every piece is photographed as it leaves the bench — nothing mass-produced, and no two strands alike.</p>
       <div class="hero-cta">
         <a class="btn solid" href="#shop">Shop the collection</a>
         <button class="btn" data-style="bridal">Bridal &amp; gifts</button>
@@ -693,11 +709,30 @@
             <option value="new">Newest</option>
           </select>
         </label>
-        <button class="filterbtn" id="filterBtn" aria-label="Filter">
+        <button class="filterbtn" id="filterBtn" aria-label="Toggle filter options" aria-expanded="false" aria-controls="filterPanel">
           <span class="f">Filter</span>
-          <span class="dot"></span>
+          <span class="dot" id="filterDot"></span>
           <svg viewBox="0 0 24 24"><path d="M3 6h18M6 12h12M10 18h4"/></svg>
         </button>
+      </div>
+    </div>
+    <div class="fpanel" id="filterPanel" aria-hidden="true">
+      <div class="wrap fpanel-in">
+        <div class="fgroup" role="group" aria-label="Filter by style edit">
+          <span class="fgroup-lab">Edit</span>
+          <button class="fpill" data-edit="all" aria-pressed="true">All edits</button>
+          <button class="fpill" data-edit="bridal" aria-pressed="false">Bridal</button>
+          <button class="fpill" data-edit="colour" aria-pressed="false">Colour</button>
+          <button class="fpill" data-edit="silver" aria-pressed="false">Silver</button>
+          <button class="fpill" data-edit="baroque" aria-pressed="false">Baroque</button>
+        </div>
+        <div class="fgroup" role="group" aria-label="Filter by pricing">
+          <span class="fgroup-lab">Pricing</span>
+          <button class="fpill" data-pricing="all" aria-pressed="true">All</button>
+          <button class="fpill" data-pricing="priced" aria-pressed="false">Fixed price (USD)</button>
+          <button class="fpill" data-pricing="inquire" aria-pressed="false">Made to order (Inquire)</button>
+        </div>
+        <button class="freset" id="filterReset" hidden>Reset filters</button>
       </div>
     </div>
   </div>
@@ -817,7 +852,7 @@
         <dl>
           <div class="dl-row"><dt>WhatsApp</dt><dd><a href="https://wa.me/250786018176" target="_blank" rel="noopener">+250 786 018 176</a></dd></div>
           <div class="dl-row"><dt>Email</dt><dd><a href="mailto:kigalipearls@gmail.com">kigalipearls@gmail.com</a></dd></div>
-          <div class="dl-row"><dt>Showroom</dt><dd>Kigali Alliance Business Center (KABC)<br>Near Burger Planet, KN 5 Road<br>Kigali, Rwanda<br><span style="color:#8f8f89;font-size:12px">Visits by appointment</span><br><a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=Kigali+Business+Alliance+Centre+KN+5+Rd+Kigali" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-10.2A6.5 6.5 0 0 1 12 4.3a6.5 6.5 0 0 1 6.5 6.5C18.5 15.4 12 21 12 21z"/><circle cx="12" cy="10.6" r="2.4"/></svg>View on Google Maps →</a></dd></div>
+          <div class="dl-row"><dt>Showroom</dt><dd>Kigali Alliance Business Center (KABC)<br>Near Burger Planet, KN 5 Road<br>Kigali, Rwanda<br><span style="color:var(--label);font-size:12px">Visits by appointment</span><br><a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=Kigali+Alliance+Business+Center+KN+5+Rd+Kigali" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-10.2A6.5 6.5 0 0 1 12 4.3a6.5 6.5 0 0 1 6.5 6.5C18.5 15.4 12 21 12 21z"/><circle cx="12" cy="10.6" r="2.4"/></svg>View on Google Maps →</a></dd></div>
           <div class="dl-row"><dt>Atelier</dt><dd>Kigali, Rwanda — pieces made to order</dd></div>
           <div class="dl-row"><dt>Prices</dt><dd>In US dollars. Pieces marked Inquire are quoted individually.</dd></div>
         </dl>
@@ -869,7 +904,7 @@
       <li><a href="#contact" data-goto>Visit &amp; Contact</a></li>
     </ul>
     <p class="dr-note">Eve's Atelier<br>Kigali Alliance Business Center (KABC)<br>Near Burger Planet, KN 5 Road<br>Kigali, Rwanda<br>Visits by appointment<br>
-      <a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=Kigali+Business+Alliance+Centre+KN+5+Rd+Kigali" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-10.2A6.5 6.5 0 0 1 12 4.3a6.5 6.5 0 0 1 6.5 6.5C18.5 15.4 12 21 12 21z"/><circle cx="12" cy="10.6" r="2.4"/></svg>View on Google Maps →</a><br><br>
+      <a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=Kigali+Alliance+Business+Center+KN+5+Rd+Kigali" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-10.2A6.5 6.5 0 0 1 12 4.3a6.5 6.5 0 0 1 6.5 6.5C18.5 15.4 12 21 12 21z"/><circle cx="12" cy="10.6" r="2.4"/></svg>View on Google Maps →</a><br><br>
       <a href="https://wa.me/250786018176" target="_blank" rel="noopener">WhatsApp +250 786 018 176</a><br>
       <a href="mailto:kigalipearls@gmail.com">kigalipearls@gmail.com</a>
     </p>
@@ -947,7 +982,7 @@
     },
     {
       id:'peach-lavender-strand', name:'Peach & Lavender Two-Strand', col:'The Colour Edit',
-      mat:'Freshwater pearls in peach, pink and lavender · sterling silver clasp', price:'Price on Request', num:null, badge:'',
+      mat:'Freshwater pearls in peach, pink and lavender · sterling silver clasp', price:'Inquire', num:null, badge:'',
       cats:['sets','necklaces','bridal'], img:'i05', style:['bridal','colour'], added:-6,
       desc:'Two strands of mixed peach, pink and lavender pearls, with studs matched from the same lot. A strand is only as long as the pearls we can match for it.'
     },
@@ -1044,7 +1079,9 @@
     baroque:{ title:'The Baroque Edit', img:'i13', note:'Keshi, flame and heart shapes — chosen for lustre rather than symmetry.' }
   };
 
-  var state = { filter:'all', sort:'featured', bag:new Set() };
+  var CAT_LABELS = { all:'', necklaces:'Necklaces', bracelets:'Bracelets', earrings:'Earrings', sets:'Sets', bridal:'Bridal' };
+  var EDIT_LABELS = { bridal:'Bridal Edit', colour:'Colour Edit', silver:'Silver Edit', baroque:'Baroque Edit' };
+  var state = { filter:'all', edit:'all', pricing:'all', sort:'featured', bag:new Set() };
   var $ = function(s,r){ return (r||document).querySelector(s); };
   var $$ = function(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
 
@@ -1079,8 +1116,41 @@
     '</div>';
   }
 
+  function hasActiveFilters(){
+    return state.filter!=='all' || state.edit!=='all' || state.pricing!=='all';
+  }
+
+  function syncFilterUI(){
+    $$('.chip').forEach(function(c){ c.setAttribute('aria-selected', c.getAttribute('data-filter')===state.filter?'true':'false'); });
+    $$('[data-edit]').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-edit')===state.edit?'true':'false'); });
+    $$('[data-pricing]').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-pricing')===state.pricing?'true':'false'); });
+    var active = hasActiveFilters();
+    $('#filterDot').classList.toggle('on', active);
+    $('#filterReset').hidden = !active;
+  }
+
+  function setFilterPanel(open){
+    $('#filterPanel').classList.toggle('open', !!open);
+    $('#filterPanel').setAttribute('aria-hidden', open?'false':'true');
+    $('#filterBtn').setAttribute('aria-expanded', open?'true':'false');
+  }
+
+  function resetFilters(){
+    state.filter = 'all';
+    state.edit = 'all';
+    state.pricing = 'all';
+    syncFilterUI();
+    render();
+  }
+
   function filtered(){
-    var list = PRODUCTS.filter(function(p){ return state.filter==='all' || p.cats.indexOf(state.filter)>-1; });
+    var list = PRODUCTS.filter(function(p){
+      if(state.filter!=='all' && p.cats.indexOf(state.filter)===-1) return false;
+      if(state.edit!=='all' && p.style.indexOf(state.edit)===-1) return false;
+      if(state.pricing==='priced' && p.num===null) return false;
+      if(state.pricing==='inquire' && p.num!==null) return false;
+      return true;
+    });
     if(state.sort==='low')  list = list.slice().sort(function(a,b){ return (a.num===null?1e9:a.num)-(b.num===null?1e9:b.num); });
     if(state.sort==='high') list = list.slice().sort(function(a,b){ return (b.num===null?-1:b.num)-(a.num===null?-1:a.num); });
     if(state.sort==='new')  list = list.slice().sort(function(a,b){ return b.added-a.added; });
@@ -1091,7 +1161,7 @@
     var list = filtered();
     var html = '';
     if(!list.length){
-      html = '<div class="empty">No pieces in this category yet — write to us and we will make one.</div>';
+      html = '<div class="empty">No pieces match these filters — write to us and we can craft one to order.<br><button class="freset" data-reset-filters>Reset filters</button></div>';
     } else {
       list.forEach(function(p,i){
         html += cardHTML(p);
@@ -1099,8 +1169,15 @@
       });
     }
     $('#grid').innerHTML = html;
+    syncFilterUI();
     var n = list.length;
-    $('#countLine').textContent = n+(n===1?' piece':' pieces')+' · selected by hand, finished one at a time';
+    var tags = [];
+    if(state.filter!=='all' && CAT_LABELS[state.filter]) tags.push(CAT_LABELS[state.filter]);
+    if(state.edit!=='all' && EDIT_LABELS[state.edit]) tags.push(EDIT_LABELS[state.edit]);
+    if(state.pricing==='priced') tags.push('Fixed price');
+    if(state.pricing==='inquire') tags.push('Inquire');
+    var scope = tags.length ? ' ('+tags.join(' · ')+')' : '';
+    $('#countLine').textContent = n+(n===1?' piece':' pieces')+scope+' · selected by hand, finished one at a time';
   }
 
   /* ---- overlays ---- */
@@ -1118,6 +1195,7 @@
     $('#searchPanel').setAttribute('aria-hidden','true');
     $('#sheet').setAttribute('aria-hidden','true');
     $('#menuBtn').setAttribute('aria-expanded','false');
+    setFilterPanel(false);
     scrim(false); lock(false); openLayer=null;
   }
   $('#scrim').addEventListener('click', closeAll);
@@ -1175,7 +1253,7 @@
         '<h2>'+p.name+'</h2>'+
         '<div class="price">'+p.price+'</div>'+
         '<p>'+p.desc+'</p>'+
-        '<p style="font-size:12px;color:#8c8c86">'+p.mat+'<br>100% genuine freshwater pearls · 100% handcrafted in Kigali</p>'+
+        '<p style="font-size:12px;color:var(--label)">'+p.mat+'<br>100% genuine freshwater pearls · 100% handcrafted in Kigali</p>'+
         '<div class="btns">'+
           '<a class="btn solid" href="'+wa+'" target="_blank" rel="noopener">Enquire on WhatsApp</a>'+
           '<button class="btn" data-add="'+p.id+'">Add to selection</button>'+
@@ -1243,13 +1321,19 @@
     if(st){ e.preventDefault(); styleSheet(st.getAttribute('data-style')); return; }
     var cl = t.closest('[data-close]');
     if(cl){ e.preventDefault(); closeAll(); return; }
+    var rf = t.closest('[data-reset-filters]');
+    if(rf){ e.preventDefault(); resetFilters(); return; }
+    var ed = t.closest('[data-edit]');
+    if(ed){ e.preventDefault(); state.edit = ed.getAttribute('data-edit'); render(); return; }
+    var pr = t.closest('[data-pricing]');
+    if(pr){ e.preventDefault(); state.pricing = pr.getAttribute('data-pricing'); render(); return; }
     var cl2 = t.closest('[data-cat-link]');
     if(cl2){
       e.preventDefault();
       var cat = cl2.getAttribute('data-cat-link');
       closeAll();
-      $$('.chip').forEach(function(c){ c.setAttribute('aria-selected', c.getAttribute('data-filter')===cat?'true':'false'); });
-      state.filter = cat; render();
+      state.filter = cat; state.edit = 'all'; state.pricing = 'all';
+      render();
       setTimeout(function(){
         var y = $('#bar').getBoundingClientRect().top + window.pageYOffset - 74;
         window.scrollTo({top:y, behavior:'smooth'});
@@ -1267,8 +1351,6 @@
 
   $$('.chip').forEach(function(chip){
     chip.addEventListener('click', function(){
-      $$('.chip').forEach(function(c){ c.setAttribute('aria-selected','false'); });
-      chip.setAttribute('aria-selected','true');
       state.filter = chip.getAttribute('data-filter');
       render();
       var y = $('#bar').getBoundingClientRect().top + window.pageYOffset - 74;
@@ -1279,12 +1361,11 @@
   $('#sortSel').addEventListener('change', function(e){ state.sort = e.target.value; render(); });
 
   $('#filterBtn').addEventListener('click', function(){
-    var order = ['all','necklaces','earrings','bracelets','sets','bridal'];
-    var i = order.indexOf(state.filter);
-    var next = order[(i+1)%order.length];
-    $$('.chip').forEach(function(c){ c.setAttribute('aria-selected', c.getAttribute('data-filter')===next?'true':'false'); });
-    state.filter = next; render();
+    var isOpen = $('#filterPanel').classList.contains('open');
+    setFilterPanel(!isOpen);
   });
+
+  $('#filterReset').addEventListener('click', resetFilters);
 
   $$('.cur-card').forEach(function(card){
     card.addEventListener('click', function(){
@@ -1293,8 +1374,8 @@
         document.getElementById('craft').scrollIntoView({behavior:'smooth', block:'start'});
         return;
       }
-      $$('.chip').forEach(function(c){ c.setAttribute('aria-selected', c.getAttribute('data-filter')===v?'true':'false'); });
-      state.filter = v; render();
+      state.filter = v; state.edit = 'all'; state.pricing = 'all';
+      render();
       var y = $('#bar').getBoundingClientRect().top + window.pageYOffset - 74;
       window.scrollTo({top:y, behavior:'smooth'});
     });
